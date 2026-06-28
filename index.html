@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Global Econ Dashboard</title>
+
+
+<meta name="description" content="Global Econ Dashboard - Panel interactivo de economía mundial con monedas, PIB e inflación.">
+
+<meta name="keywords" content="economía, dólar, inflación, PIB, monedas, mercados">
+
+<meta name="author" content="Global Econ Dashboard">
+
+<meta name="robots" content="index, follow">
+
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+margin:0;
+background:#050b12;
+color:white;
+
+}
+
+
+header{
+
+padding:25px;
+background:#071522;
+border-bottom:1px solid #1e3a4d;
+
+}
+
+
+header h1{
+
+color:#00ffae;
+
+}
+
+
+
+.container{
+
+display:grid;
+grid-template-columns:250px 1fr;
+gap:20px;
+padding:20px;
+
+}
+
+
+
+.countries{
+
+background:#0b1624;
+border-radius:15px;
+padding:15px;
+
+}
+
+
+
+button{
+
+width:100%;
+padding:12px;
+margin:8px 0;
+
+background:#102235;
+color:white;
+
+border:none;
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+background:#00aa78;
+
+}
+
+
+
+.panel{
+
+background:#0b1624;
+border-radius:15px;
+padding:25px;
+
+}
+
+
+
+.card{
+
+background:#102235;
+padding:20px;
+border-radius:15px;
+margin:15px 0;
+
+}
+
+
+
+.big{
+
+font-size:30px;
+color:#00ffae;
+
+}
+
+
+
+footer{
+
+text-align:center;
+padding:20px;
+color:#777;
+
+}
+
+
+
+@media(max-width:800px){
+
+.container{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<header>
+
+<h1>🌎 Global Econ Dashboard</h1>
+
+<p>Estado del mercado: ACTIVO</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+
+<div class="countries">
+
+<h2>Países</h2>
+
+
+<button onclick="show(0)">
+🇺🇸 Estados Unidos
+</button>
+
+
+<button onclick="show(1)">
+🇦🇷 Argentina
+</button>
+
+
+<button onclick="show(2)">
+🇧🇷 Brasil
+</button>
+
+
+<button onclick="show(3)">
+🇲🇽 México
+</button>
+
+
+<button onclick="show(4)">
+🇨🇦 Canadá
+</button>
+
+
+</div>
+
+
+
+
+<div class="panel" id="panel">
+
+
+</div>
+
+
+
+</div>
+
+
+
+<footer>
+
+© 2026 Global Econ Dashboard
+
+</footer>
+
+
+
+<script>
+
+
+const data=[
+
+
+{
+
+name:"Estados Unidos",
+
+currency:"USD",
+
+rate:"1 USD = 1 USD",
+
+gdp:"28.7 Trillones USD",
+
+inflation:"3.1%",
+
+industry:"Tecnología, Finanzas, Energía"
+
+},
+
+
+{
+
+name:"Argentina",
+
+currency:"ARS",
+
+rate:"1 USD = 950 ARS",
+
+gdp:"640 Mil Millones USD",
+
+inflation:"120%",
+
+industry:"Agro, Energía, Litio"
+
+},
+
+
+{
+
+name:"Brasil",
+
+currency:"BRL",
+
+rate:"1 USD = 5 BRL",
+
+gdp:"2.17 Trillones USD",
+
+inflation:"4.2%",
+
+industry:"Agricultura, Minería"
+
+},
+
+
+{
+
+name:"México",
+
+currency:"MXN",
+
+rate:"1 USD = 18 MXN",
+
+gdp:"1.8 Trillones USD",
+
+inflation:"4.5%",
+
+industry:"Autos, Manufactura"
+
+},
+
+
+{
+
+name:"Canadá",
+
+currency:"CAD",
+
+rate:"1 USD = 1.36 CAD",
+
+gdp:"2.1 Trillones USD",
+
+inflation:"2.8%",
+
+industry:"Petróleo, Minerales"
+
+}
+
+
+];
+
+
+
+
+function show(i){
+
+
+let c=data[i];
+
+
+document.getElementById("panel").innerHTML=`
+
+<h1>${c.name}</h1>
+
+
+<div class="card">
+
+<h3>💱 Moneda</h3>
+
+<div class="big">
+${c.currency}
+</div>
+
+<p>${c.rate}</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>📈 PIB</h3>
+
+<div class="big">
+${c.gdp}
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>🔥 Inflación</h3>
+
+<div class="big">
+${c.inflation}
+</div>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>🏭 Industrias</h3>
+
+<p>
+${c.industry}
+</p>
+
+</div>
+
+`;
+
+}
+
+
+
+show(0);
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
